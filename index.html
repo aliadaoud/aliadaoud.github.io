@@ -1,0 +1,546 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Alia Daoud Portfolio</title>
+<meta name="claude:search" content="Personal engineering portfolio for Alia Daoud, a senior mechanical engineer at Texas A&amp;M with a minor in AI in business. Four tabs: home, internships (power line design and data engineering), senior capstone for Tenaris, and projects (adjustable pedal, Mars rover simulation, scissor lift, fixed-wing drone). Dark technical layout with a teal accent, photos, CAD renders and plots.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: sticky tab bar. Home = hero + number tiles + three picture links. Other tabs = big picture strip beside a few short lines. */
+:root{
+  --bg:#0B1118; --surface:#111B26; --ink:#E8EEF4; --muted:#9FB0C0; --line:#223244;
+  --accent:#3DD6C6; --accent-soft:#12303A; --warn:#F2A65A;
+  --f-display:'Space Grotesk',system-ui,sans-serif;
+  --f-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.1;margin:0;letter-spacing:-.02em}
+.mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);
+  margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;min-height:64px}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--f-display);font-weight:600;font-size:17px}
+.mark{width:32px;height:32px;border:1.5px solid var(--accent);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:13px;color:var(--accent)}
+.tabs{display:flex;gap:4px;order:2}
+.tabs a{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 14px;min-height:44px;display:flex;align-items:center;border-bottom:2px solid transparent}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid #2E445A;border-radius:8px;font-size:15px;font-weight:500;color:var(--ink)}
+.btn:hover{background:#16212E}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#06161A;font-weight:600}
+.btn.solid:hover{filter:brightness(1.1)}
+.bar .btn{border-radius:999px;font-size:14px}
+.barbtns{display:flex;gap:8px;order:3}
+
+/* shared */
+.view{padding-block:64px 96px}
+.page-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-bottom:48px}
+.page-title h1{font-size:clamp(36px,5vw,56px);font-weight:700}
+.chip{font-family:var(--f-mono);font-size:12px;border:1px solid #34506A;border-radius:999px;padding:3px 12px;color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tags li{font-family:var(--f-mono);font-size:12px;padding:4px 10px;border:1px solid var(--line);border-radius:4px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.stat{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:16px}
+.stat b{display:block;font-family:var(--f-display);font-size:34px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:8px;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);line-height:1.35}
+
+/* entry: strip + short text */
+.entry{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;padding-block:56px;border-top:1px solid var(--line);align-items:center}
+.entry:first-of-type{border-top:0;padding-top:0}
+.entry.flip .media{order:2}
+.entry .text{display:flex;flex-direction:column;gap:18px;min-width:0}
+.entry h2{font-size:clamp(28px,3.4vw,40px);font-weight:600}
+.line{margin:0;font-size:18px;color:#C5CDD6}
+.pts{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.pts li{position:relative;padding-left:20px;font-size:15px;color:#C5CDD6}
+.pts li::before{content:"";position:absolute;left:0;top:11px;width:10px;height:1.5px;background:var(--accent)}
+.media{position:relative;min-width:0}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip button{flex:0 0 88%;height:380px;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;scroll-snap-align:start;background:#000;cursor:zoom-in}
+.strip button.light{background:#fff}
+.strip img{width:100%;height:100%;object-fit:cover}
+.strip img.fit{object-fit:contain}
+.strip img.tight{transform:scale(1.45);object-position:center 50%}
+.strip button.vid{position:relative;background:#fff;cursor:pointer}
+.vid video{width:100%;height:100%;object-fit:contain;display:block}
+.vid .chip{position:absolute;left:12px;top:12px;background:rgba(11,17,24,.88)}
+.arrows{display:flex;gap:8px;position:absolute;right:12px;bottom:12px}
+.arrows button{width:44px;height:44px;border-radius:999px;border:1px solid #2E445A;background:rgba(11,17,24,.88);color:var(--ink);font-size:20px;cursor:pointer}
+.arrows button:hover{border-color:var(--accent);color:var(--accent)}
+
+/* home */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding-block:72px 56px}
+.hero .kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:700;margin:16px 0 20px}
+.hero p{margin:0 0 28px;color:#B9C6D3;font-size:18px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.panel{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
+.panel-bar{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.panel-bar .hot{color:var(--accent)}
+.panel button{display:block;width:100%;padding:0;border:0;background:#E9EDF1;cursor:zoom-in}
+.panel img{width:100%;height:auto}
+.readouts{display:flex;flex-wrap:wrap;font-family:var(--f-mono)}
+.readouts div{flex:1 1 33%;padding:14px 16px;border-right:1px solid var(--line);min-width:0}
+.readouts div:last-child{border-right:0}
+.readouts small{display:block;font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.readouts b{display:block;font-weight:400;font-size:20px;margin-top:4px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:56px}
+.metrics .stat b{font-size:44px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.link{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.link:hover{border-color:var(--accent)}
+.link img{width:100%;height:220px;object-fit:cover;background:#000}
+.link video{width:100%;height:220px;object-fit:contain;background:#fff;display:block}
+.link .cap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;font-family:var(--f-display);font-size:22px;font-weight:600}
+.link .cap span{font-family:var(--f-mono);font-size:12px;color:var(--muted);font-weight:400}
+
+/* capstone */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.steps div{padding:14px 16px;border-left:1px solid var(--line)}
+.steps div:first-child{border-left:0}
+.steps b{display:block;font-family:var(--f-display);font-size:20px;font-weight:600}
+.steps span{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+.contact{border-top:1px solid var(--line);padding-block:64px;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.contact .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px}
+.contact h2{font-size:clamp(28px,4vw,44px);font-weight:700}
+.contact p{margin:12px 0 0;color:#B9C6D3;font-size:18px}
+footer{border-top:1px solid var(--line);padding-block:28px;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+footer a{color:var(--accent)}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(5,10,16,.94);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+#lb[hidden]{display:none}
+#lb img{max-height:100%;max-width:100%;object-fit:contain;background:#fff;border-radius:4px}
+#lb.tall{align-items:flex-start;overflow:auto}
+#lb.tall img{max-height:none;width:min(900px,100%)}
+
+@media (max-width:900px){
+  .hero,.entry{grid-template-columns:minmax(0,1fr);gap:32px}
+  .entry.flip .media{order:0}
+  .hero{padding-block:48px 40px}
+  .view{padding-block:40px 64px}
+  .strip button{height:280px}
+  .tabs{order:4;width:100%;overflow-x:auto;scrollbar-width:none}
+  .tabs a{padding:0 12px;white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#home"><span class="mark">AD</span>Alia Daoud</a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#home">Home</a>
+      <a href="#internships">Internships</a>
+      <a href="#capstone">Capstone</a>
+      <a href="#projects">Projects</a>
+    </nav>
+    <div class="barbtns">
+      <a class="btn" href="img/resume.webp" data-resume>Resume</a>
+      <a class="btn" href="https://www.linkedin.com/in/alia-daoud-4297312b1">LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="view" data-view="home">
+  <div class="wrap">
+    <div class="hero" style="padding-top:0">
+      <div>
+        <div class="kicker">Mechanical engineering × data</div>
+        <h1>I'm Alia, a senior mechanical engineer.</h1>
+        <p>I have a minor in AI in business at Texas A&amp;M University. I design and build things, and I enjoy data engineering: turning messy data into something people can use.</p>
+        <div class="cta">
+          <a class="btn solid" href="#projects">View projects</a>
+          <a class="btn" href="img/resume.webp" data-resume>Resume</a>
+          <a class="btn" href="https://www.linkedin.com/in/alia-daoud-4297312b1">LinkedIn</a>
+        </div>
+      </div>
+      <figure class="panel">
+        <div class="panel-bar mono"><span>FEA · shelf bracket</span><span class="hot">Capstone, in progress</span></div>
+        <button type="button" data-zoom><img src="img/cap-stress1.webp" width="1382" height="654" alt="Von Mises stress plot of a steel shelf bracket with the load spread across both arms" fetchpriority="high"></button>
+        <div class="readouts">
+          <div><small>MAX STRESS</small><b>153.4 MPa</b></div>
+          <div><small>DEFLECTION</small><b>1.618 mm</b></div>
+          <div><small>FACTOR OF SAFETY</small><b>1.63</b></div>
+        </div>
+      </figure>
+    </div>
+
+    <div class="metrics">
+      <div class="stat"><b>1,750+</b><span>Lines of Python, QC engine</span></div>
+      <div class="stat"><b>20 hrs</b><span>Saved per migration project</span></div>
+      <div class="stat"><b>96%</b><span>Rover success, random terrain</span></div>
+      <div class="stat"><b>10,000+</b><span>Report pages turned into data</span></div>
+    </div>
+
+    <div class="links">
+      <a class="link" href="#internships"><img src="img/st-proposed.webp" alt="Proposed power line profile"><div class="cap">Internships<span>2 roles · Verdantas</span></div></a>
+      <a class="link" href="#capstone"><img src="img/cap-cad.webp" alt="CAD model of the capstone platform" style="background:#fff;object-fit:contain"><div class="cap">Capstone<span>In progress</span></div></a>
+      <a class="link" href="#projects"><video muted loop autoplay playsinline preload="metadata" poster="img/pedal-sim-poster.webp" aria-label="Adjustable pedal simulation"><source src="img/pedal-sim.webm" type="video/webm"><source src="img/pedal-sim.mp4" type="video/mp4"></video><div class="cap">Projects<span>5 builds</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- INTERNSHIPS -->
+<section class="view" data-view="internships" hidden>
+  <div class="wrap">
+    <div class="page-title"><h1>Internships</h1><span class="mono">Verdantas</span></div>
+
+    <article class="entry">
+      <div class="media">
+        <div class="strip">
+          <button type="button" data-zoom><img src="img/st-proposed.webp" width="1012" height="530" alt="Proposed power line profile with three structures on a slope"></button>
+          <button type="button" data-zoom><img class="fit" src="img/st-pole-existing.webp" width="360" height="956" alt="Existing wood pole model with three crossarms"></button>
+          <button type="button" data-zoom><img class="fit" src="img/st-pole-proposed.webp" width="364" height="950" alt="Proposed replacement pole model"></button>
+          <button type="button" data-zoom><img src="img/st-profile.webp" width="738" height="434" alt="Plan and profile sheet over aerial imagery"></button>
+          <button type="button" data-zoom><img src="img/st-site1.webp" width="574" height="882" alt="Utility pole beside a street with a field crew"></button>
+          <button type="button" data-zoom><img src="img/st-anchor-site.webp" width="396" height="530" alt="Guy wire anchor rod in the ground beside a traffic cone and a survey marker"></button>
+        </div>
+        <div class="arrows"><button type="button" data-dir="-1" aria-label="Previous image">‹</button><button type="button" data-dir="1" aria-label="Next image">›</button></div>
+      </div>
+      <div class="text">
+        <div class="mono">Structural engineering intern · Summer 2025</div>
+        <h2>Replacing aging power poles, from field survey to full line model</h2>
+        <p class="line">Transmission and distribution line design for a California utility.</p>
+        <div class="mono">In the field</div>
+        <ul class="pts">
+          <li>Analyzed 3 poles that needed replacement</li>
+          <li>Assessed an anchor at a second site</li>
+          <li>Helped compile the fielding packages</li>
+        </ul>
+        <div class="mono">In the model</div>
+        <ul class="pts">
+          <li>Modeled from LiDAR data. Built existing and proposed line models and plan and profile sheets</li>
+          <li>Set crossarms, insulators, braces and phases</li>
+          <li>Strung and sagged wires, ran thermal calcs, equalized tensions, checked clearances</li>
+          <li>Followed client standards and California GO 95</li>
+        </ul>
+        <ul class="tags"><li>PLS-CADD</li><li>PLS-POLE</li><li>GO 95</li></ul>
+      </div>
+    </article>
+
+    <article class="entry flip">
+      <div class="media">
+        <div class="strip">
+          <button type="button" class="light" data-zoom><img class="fit" src="img/de-workflow.webp" width="682" height="860" alt="Flowchart of the QC workflow from input files to approved write-back"></button>
+          <button type="button" class="light" data-zoom><img class="fit" src="img/de-summary.webp" width="794" height="856" alt="QC summary page listing rule results as pass or fail"></button>
+        </div>
+        <div class="arrows"><button type="button" data-dir="-1" aria-label="Previous image">‹</button><button type="button" data-dir="1" aria-label="Next image">›</button></div>
+      </div>
+      <div class="text">
+        <div class="mono">Data engineering &amp; AI R&amp;D intern · Summer 2026</div>
+        <h2>A reusable data migration tool I built from scratch</h2>
+        <p class="line">A QC engine and web app that checks environmental data before it moves between databases. <b>The company now uses it for its data migrations.</b></p>
+        <ul class="pts">
+          <li>Finds data quality issues automatically, before migration</li>
+          <li>PyShiny app: data managers run it without writing code</li>
+          <li>Reviewers fix and recheck data in one place</li>
+          <li>Built to scale across 600+ projects</li>
+        </ul>
+        <div class="mono">Also: PDF data extraction</div>
+        <ul class="pts">
+          <li>Python and Excel VBA pipelines pulled tables from 10,000+ pages of reports for a state client, cutting manual effort by 70%</li>
+        </ul>
+        <div class="stats">
+          <div class="stat"><b>1,750+</b><span>Lines of Python</span></div>
+          <div class="stat"><b>20 hrs</b><span>Saved per project</span></div>
+          <div class="stat"><b>10,000+</b><span>Report pages</span></div>
+        </div>
+        <ul class="tags"><li>Python</li><li>PyShiny</li><li>Excel VBA</li></ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- CAPSTONE -->
+<section class="view" data-view="capstone" hidden>
+  <div class="wrap">
+    <div class="page-title"><h1>Senior capstone</h1><span class="chip">In progress</span><span class="mono">Tenaris · team lead of six</span></div>
+
+    <article class="entry" style="padding-top:0;border-top:0">
+      <div class="media">
+        <div class="strip">
+          <button type="button" class="light" data-zoom><img class="fit" src="img/cap-cad.webp" width="1088" height="548" alt="CAD model of the fold-out platform mounted to a plate"></button>
+          <button type="button" data-zoom><img class="fit" src="img/cap-stress1.webp" width="1382" height="654" alt="Von Mises stress plot of the shelf brackets"></button>
+          <button type="button" data-zoom><img class="fit" src="img/cap-defl1.webp" width="1326" height="600" alt="Deflection plot of the shelf brackets"></button>
+        </div>
+        <div class="arrows"><button type="button" data-dir="-1" aria-label="Previous image">‹</button><button type="button" data-dir="1" aria-label="Next image">›</button></div>
+      </div>
+      <div class="text">
+        <div class="mono">Tenaris maintenance platform</div>
+        <h2>A removable platform for a tight, dangerous work area</h2>
+        <p class="line">A practical structural design and manufacturing project for a real company at a real facility. Built for the maintenance workers who service it.</p>
+        <ul class="pts">
+          <li>Concept selection, grating spec, bracket FEA</li>
+          <li>Schedule and risk plan</li>
+          <li>Not built yet. All results are from simulation.</li>
+        </ul>
+        <div class="stats">
+          <div class="stat"><b>0.79</b><span>Top concept score</span></div>
+          <div class="stat"><b>1.63</b><span>Bracket factor of safety</span></div>
+          <div class="stat"><b>2.11</b><span>Full assembly factor of safety</span></div>
+        </div>
+      </div>
+    </article>
+
+    <div class="steps" style="margin-top:8px">
+      <div><b>Feb 1</b><span>Build starts</span></div>
+      <div><b>Mar 29</b><span>Prototype</span></div>
+      <div><b>Apr 16</b><span>Complete</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="view" data-view="projects" hidden>
+  <div class="wrap">
+    <div class="page-title"><h1>Projects</h1></div>
+
+    <article class="entry">
+      <div class="media">
+        <div class="strip">
+          <button type="button" class="vid" aria-label="Pedal simulation video. Click to pause or play."><video muted loop autoplay playsinline preload="metadata" poster="img/pedal-sim-poster.webp"><source src="img/pedal-sim.webm" type="video/webm"><source src="img/pedal-sim.mp4" type="video/mp4"></video><span class="chip">Simulation</span></button>
+          <button type="button" class="light" data-zoom><img class="fit" src="img/pedal-diagram.webp" width="1200" height="669" alt="Labeled render of the adjustable pedal"></button>
+          <button type="button" data-zoom><img src="img/pedal-proto-a.webp" width="1200" height="1065" alt="Printed pedal prototype on a desk, pedal angled to the right"></button>
+          <button type="button" data-zoom><img src="img/pedal-proto-b.webp" width="1200" height="1064" alt="Printed pedal prototype on a desk, seen from the other side"></button>
+          <button type="button" data-zoom><img class="tight" src="img/pedal-hirth.webp" width="1152" height="1536" alt="Four printed Hirth joint discs"></button>
+        </div>
+        <div class="arrows"><button type="button" data-dir="-1" aria-label="Previous image">‹</button><button type="button" data-dir="1" aria-label="Next image">›</button></div>
+      </div>
+      <div class="text">
+        <div class="mono">01 · Team lead · Funded after my pitch</div>
+        <h2>Adjustable automotive pedal</h2>
+        <p class="line">A pedal that adapts to the driver, not the other way around.</p>
+        <div class="stats">
+          <div class="stat"><b>76%</b><span>Of survey respondents wanted a redesigned pedal</span></div>
+          <div class="stat"><b>49%</b><span>Driving foot angle over the recommended</span></div>
+        </div>
+        <div class="mono">Design</div>
+        <ul class="pts">
+          <li>Hirth joint sets the angle</li>
+          <li>Gear ratio makes cranking easy</li>
+          <li>Rack and pinion sets the height</li>
+          <li>Universal clamp. No professional needed to attach</li>
+        </ul>
+        <div class="mono">How it evolved</div>
+        <ul class="pts">
+          <li>Fall 2025: electric adjustment, 3D-printed prototype</li>
+          <li>Spring 2026: redesigned around gears for stability, strength and ease of use</li>
+        </ul>
+        <ul class="tags"><li>SolidWorks</li><li>ANSYS FEA</li><li>GD&amp;T</li><li>3D printing</li></ul>
+      </div>
+    </article>
+
+    <article class="entry flip">
+      <div class="media">
+        <div class="strip">
+          <button type="button" class="light" data-zoom><img src="img/rv-surface.webp" width="915" height="915" alt="3D surface of maximum rover speed against slope and rolling resistance" class="fit"></button>
+          <button type="button" class="light" data-zoom><img class="fit" src="img/rv-heat.webp" width="559" height="424" alt="Heat map of mission time for each motor and battery pairing"></button>
+          <button type="button" class="light" data-zoom><img class="fit" src="img/rv-chute.webp" width="863" height="608" alt="Charts of landing time, speed and success against parachute diameter"></button>
+          <button type="button" class="light" data-zoom><img class="fit" src="img/rv-telemetry.webp" width="1200" height="1373" alt="Rover position, velocity and power over a 1,000 meter course"></button>
+          <button type="button" class="light" data-zoom><img class="fit" src="img/rv-terrain.webp" width="1200" height="886" alt="Terrain angle along a 1,000 meter course, fitted with a spline"></button>
+        </div>
+        <div class="arrows"><button type="button" data-dir="-1" aria-label="Previous image">‹</button><button type="button" data-dir="1" aria-label="Next image">›</button></div>
+      </div>
+      <div class="text">
+        <div class="mono">02 · Course project · MEEN 357</div>
+        <h2>Mars rover modeling and performance optimization</h2>
+        <p class="line">Python physics model of a 6-wheel rover: motors, drivetrain, energy and dynamics.</p>
+        <ul class="pts">
+          <li>Root-finding, interpolation and ODE solvers</li>
+          <li>Differential evolution and trust-region optimization</li>
+          <li>2nd overall in a class-wide optimization challenge</li>
+        </ul>
+        <div class="stats">
+          <div class="stat"><b>553 s</b><span>Landing + 1,000 m drive</span></div>
+          <div class="stat"><b>96%</b><span>Success, random terrain</span></div>
+          <div class="stat"><b>$6.1M</b><span>Of a $7.2M cap</span></div>
+        </div>
+        <ul class="tags"><li>Python</li><li>NumPy</li><li>SciPy</li><li>Matplotlib</li><li>DOE</li></ul>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="media">
+        <div class="strip">
+          <button type="button" class="vid" aria-label="Scissor lift simulation video. Click to pause or play."><video muted loop autoplay playsinline preload="metadata" poster="img/lift-sim-poster.webp"><source src="img/lift-sim.webm" type="video/webm"><source src="img/lift-sim.mp4" type="video/mp4"></video><span class="chip">Simulation</span></button>
+          <button type="button" data-zoom><img src="img/lift-1.webp" width="1200" height="900" alt="Aluminum scissor lift lowered on a lab table"></button>
+          <button type="button" data-zoom><img src="img/lift-2.webp" width="1200" height="900" alt="Scissor lift raised with a perforated platform"></button>
+          <button type="button" data-zoom><img src="img/lift-3.webp" width="1152" height="1536" alt="Front view of the lift with a blue carriage on the lead screw"></button>
+          <button type="button" data-zoom><img src="img/lift-4.webp" width="1152" height="1536" alt="Drilled aluminum platform plate"></button>
+          <button type="button" class="light" data-zoom><img class="fit" src="img/lift-side.webp" width="999" height="790" alt="CAD side view of the lift fully raised"></button>
+          <button type="button" class="light" data-zoom><img class="fit" src="img/lift-closed.webp" width="997" height="194" alt="CAD side view of the lift fully closed"></button>
+        </div>
+        <div class="arrows"><button type="button" data-dir="-1" aria-label="Previous image">‹</button><button type="button" data-dir="1" aria-label="Next image">›</button></div>
+      </div>
+      <div class="text">
+        <div class="mono">03 · Team of four · MEEN 361</div>
+        <h2>Scissor lift, designed and built from scratch</h2>
+        <p class="line">A hand-cranked lead-screw lift built to carry 9 kg.</p>
+        <div class="stats">
+          <div class="stat"><b>201 mm</b><span>Travel (needed 200)</span></div>
+          <div class="stat"><b>3.13 mm</b><span>Deflection at 9 kg</span></div>
+          <div class="stat"><b>396 g</b><span>Total mass</span></div>
+        </div>
+        <div class="mono">Constraints</div>
+        <ul class="pts">
+          <li>50 mm tall when closed, 200 mm of travel</li>
+          <li>Holds a 9 kg box (6 × 8 in), stable and freestanding</li>
+          <li>As light as possible. No glue or welds. Max 6 printed parts, about 330 g of PLA</li>
+        </ul>
+        <div class="mono">How it was made</div>
+        <ul class="pts">
+          <li><b>3D printed (PLA):</b> baseplate and a C-shaped sweep arm that holds a metal nut</li>
+          <li><b>Machined aluminum:</b> 4 scissor arms and the bent top plate</li>
+        </ul>
+        <ul class="tags"><li>SolidWorks</li><li>Machining</li><li>3D printing</li><li>Design optimization</li></ul>
+      </div>
+    </article>
+
+    <article class="entry flip">
+      <div class="media">
+        <div class="strip">
+          <button type="button" data-zoom><img src="img/drone-fuselage.webp" width="825" height="1100" alt="Printed yellow and black drone fuselage on a cutting mat" style="object-position:center 40%"></button>
+          <button type="button" data-zoom><img src="img/drone-build.webp" width="1200" height="1600" alt="Drone airframe on a desk with a transmitter and electronics" style="object-position:center 40%"></button>
+          <button type="button" data-zoom><img src="img/drone-top.webp" width="443" height="352" alt="Top view render of the drone over clouds"></button>
+          <button type="button" data-zoom><img src="img/drone-side.webp" width="541" height="353" alt="Render of the drone in flight above clouds"></button>
+          <button type="button" class="light" data-zoom><img class="fit" src="img/drone-tilt.webp" width="1200" height="675" alt="Render of a tilting motor and propeller on a servo mount"></button>
+          <button type="button" class="light" data-zoom><img class="fit" src="img/drone-mount.webp" width="585" height="524" alt="CAD of the front motor mount with pivot pins"></button>
+          <button type="button" class="light" data-zoom><img class="fit" src="img/drone-ring.webp" width="618" height="453" alt="CAD of the rear rotation ring"></button>
+        </div>
+        <div class="arrows"><button type="button" data-dir="-1" aria-label="Previous image">‹</button><button type="button" data-dir="1" aria-label="Next image">›</button></div>
+      </div>
+      <div class="text">
+        <div class="mono">04 · Team project · Scaled prototype</div>
+        <h2>Fixed-wing drone with tilting motors</h2>
+        <p class="line">A big tri-motor drone that takes off vertically. My focus: the fuselage that houses the electronics.</p>
+        <div class="mono">Design choices</div>
+        <ul class="pts">
+          <li>3 motors: the fewest that stay stable, with the center of gravity inside the triangle of control</li>
+          <li>NACA 4415 wing: more lift, less drag</li>
+          <li>Large propeller for lower RPM</li>
+          <li>Easy to manufacture and assemble, with a 3D-printed scaled prototype</li>
+        </ul>
+        <div class="mono">Electronics</div>
+        <ul class="pts">
+          <li>An Arduino, powered by the battery, reads the controller</li>
+          <li>It drives each motor through an ESC and the 3 tilt servos</li>
+          <li>Tilting: front mounts with pins, plus a rear rotation ring</li>
+        </ul>
+        <ul class="tags"><li>SolidWorks</li><li>3D printing</li></ul>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="media">
+        <div class="strip">
+          <button type="button" data-zoom><img src="img/hammer-assembled.webp" width="1400" height="1050" alt="Finished aluminum hammer lying on a countertop"></button>
+          <button type="button" data-zoom><img src="img/hammer-parts.webp" width="787" height="1050" alt="Hammer taken apart: handle with a threaded end above the head with a threaded hole"></button>
+          <button type="button" data-zoom><img src="img/hammer-head.webp" width="787" height="1050" alt="Hammer head with a chamfered face and a threaded hole"></button>
+        </div>
+        <div class="arrows"><button type="button" data-dir="-1" aria-label="Previous image">‹</button><button type="button" data-dir="1" aria-label="Next image">›</button></div>
+      </div>
+      <div class="text">
+        <div class="mono">05 · Built</div>
+        <h2>Machined hammer</h2>
+        <p class="line">Made from raw aluminum stock. Head and handle screw together.</p>
+        <ul class="pts">
+          <li>Turned and milled on manual machines</li>
+          <li>Threaded joint joins head and handle</li>
+        </ul>
+        <ul class="tags"><li>Manual mill</li><li>Manual lathe</li><li>Threading</li></ul>
+      </div>
+    </article>
+  </div>
+</section>
+</main>
+
+<section class="contact" aria-label="Contact">
+  <div class="wrap">
+    <div>
+      <h2>Get in touch</h2>
+      <p>Open to mechanical engineering and data roles.</p>
+    </div>
+    <div class="cta">
+      <a class="btn solid" href="mailto:aliadaoud29@gmail.com">aliadaoud29@gmail.com</a>
+      <a class="btn" href="img/resume.webp" data-resume>Resume</a>
+      <a class="btn" href="https://www.linkedin.com/in/alia-daoud-4297312b1">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">Alia Daoud · Engineering portfolio</span>
+    <span style="display:flex;flex-wrap:wrap;gap:8px 24px">
+      <a href="mailto:aliadaoud29@gmail.com">aliadaoud29@gmail.com</a>
+      <a href="https://www.linkedin.com/in/alia-daoud-4297312b1">LinkedIn</a>
+      <a href="img/resume.webp" data-resume>Resume</a>
+    </span>
+  </div>
+</footer>
+
+<div id="lb" hidden role="dialog" aria-label="Enlarged image"><img alt=""></div>
+<script>
+(function(){
+  var views=['home','internships','capstone','projects'];
+  var tabs=document.querySelectorAll('.tabs a');
+  function route(){
+    var h=(location.hash||'').replace('#','');
+    if(views.indexOf(h)<0)h='home';
+    document.querySelectorAll('[data-view]').forEach(function(v){v.hidden=v.getAttribute('data-view')!==h});
+    tabs.forEach(function(a){
+      if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',route);route();
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('video').forEach(function(v){v.removeAttribute('autoplay');v.pause()})}
+
+  var lb=document.getElementById('lb'),big=lb.querySelector('img');
+  function close(){lb.hidden=true;lb.classList.remove('tall');big.removeAttribute('src')}
+  document.addEventListener('click',function(e){
+    var arrow=e.target.closest('.arrows button');
+    if(arrow){
+      var strip=arrow.closest('.media').querySelector('.strip');
+      strip.scrollBy({left:Number(arrow.getAttribute('data-dir'))*strip.clientWidth*0.88,behavior:'smooth'});
+      return;
+    }
+    var rs=e.target.closest('[data-resume]');
+    if(rs){e.preventDefault();big.src='img/resume.webp';big.alt='Resume';lb.classList.add('tall');lb.hidden=false;return}
+    var vb=e.target.closest('.vid');
+    if(vb){var vd=vb.querySelector('video');if(vd.paused)vd.play();else vd.pause();return}
+    var z=e.target.closest('[data-zoom]');
+    if(z){var i=z.querySelector('img');big.src=i.src;big.alt=i.alt;lb.hidden=false;return}
+    if(!lb.hidden)close();
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&!lb.hidden){close();return}
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      var t=e.target;if(t&&/INPUT|TEXTAREA/.test(t.tagName))return;
+      var vis=document.querySelector('[data-view]:not([hidden]) .strip');
+      var s=document.activeElement&&document.activeElement.closest?document.activeElement.closest('.media'):null;
+      var strip=s?s.querySelector('.strip'):null;
+      if(strip)strip.scrollBy({left:(e.key==='ArrowRight'?1:-1)*strip.clientWidth*0.88,behavior:'smooth'});
+    }
+  });
+})();
+</script>
+
+</body></html>
